@@ -23,6 +23,13 @@ const getById = async (req, res) => {
 
 const create = async (req, res) => {
   try {
+    if (!req.body || !req.body.nombre || !req.body.nombre.toString().trim()) {
+      return res.status(400).json({ message: 'El nombre del producto es obligatorio' });
+    }
+    if (!req.body.categoria_id) {
+      return res.status(400).json({ message: 'La categoría del producto es obligatoria' });
+    }
+
     const producto = await productosService.createProducto(req.body);
     res.status(201).json(producto);
   } catch (error) {

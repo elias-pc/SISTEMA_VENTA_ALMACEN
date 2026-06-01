@@ -63,6 +63,7 @@ const statements = [
      telefono NVARCHAR(50) NULL,
      direccion NVARCHAR(255) NULL,
      correo NVARCHAR(150) NULL,
+     rubro NVARCHAR(150) NULL,
      estado BIT NOT NULL DEFAULT 1
    )`,
 
@@ -171,6 +172,8 @@ const initializeDatabase = async () => {
     await execute(`IF NOT EXISTS (SELECT 1 FROM dbo.roles WHERE nombre = 'Administrador') INSERT INTO dbo.roles (nombre, descripcion) VALUES ('Administrador', 'Rol con todos los permisos')`);
     await execute(`IF NOT EXISTS (SELECT 1 FROM dbo.roles WHERE nombre = 'Cajero') INSERT INTO dbo.roles (nombre, descripcion) VALUES ('Cajero', 'Rol para operaciones de caja y ventas')`);
     await execute(`IF NOT EXISTS (SELECT 1 FROM dbo.roles WHERE nombre = 'Almacen') INSERT INTO dbo.roles (nombre, descripcion) VALUES ('Almacen', 'Rol para gestión de inventario y productos')`);
+    await execute(`IF NOT EXISTS (SELECT 1 FROM dbo.categorias WHERE nombre = 'Fruta') INSERT INTO dbo.categorias (nombre, descripcion) VALUES ('Fruta', 'Categoría de frutas')`);
+    await execute(`IF NOT EXISTS (SELECT 1 FROM dbo.categorias WHERE nombre = 'Verduras') INSERT INTO dbo.categorias (nombre, descripcion) VALUES ('Verduras', 'Categoría de verduras')`);
   } catch (error) {
     console.error('Error al insertar roles iniciales:', error.message || error);
   }
